@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: lab06-postgres
+    environment:
+      POSTGRES_DB: lab06db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+#  redis:
+#    image: redis:7
+#    container_name: lab06-redis
+#    ports:
+#      - "6379:6379"
+
+#  app:
+#    build: .
+#    container_name: lab06-app
+#    ports:
+#      - "8080:8080"
+#    depends_on:
+#      - postgres
+#      - redis
+#    environment:
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lab06db
+#      SPRING_DATASOURCE_USERNAME: postgres
+#      SPRING_DATASOURCE_PASSWORD: postgres
+#      SPRING_DATA_REDIS_HOST: redis
+
+volumes:
+  pgdata:
